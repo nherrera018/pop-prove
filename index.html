@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pop & Prove 🎈</title>
+</head>
+
+<body>
+
+<div id="game">
+
+<!-- INTRO SCREEN -->
+
+<div id="intro">
+
+  <div id="introCard">
+
+    <h1>🎈 Pop & Prove 🎈</h1>
+
+    <p>
+      Welcome to Pop & Prove!
+    </p>
+
+    <p>
+      Every balloon hides a question about Nicole.
+      Pop the balloons, answer correctly, and prove how well you know her!
+    </p>
+
+    <p>
+      Every correct answer earns
+      <strong>10 Golden Tickets</strong>.
+    </p>
+
+    <p>
+      Collect all <strong>100 Golden Tickets</strong>
+      to unlock your grand prize! 💛
+    </p>
+
+    <button id="startButton">
+      Start Popping 🎈
+    </button>
+
+  </div>
+
+</div>
+
+
+
+<!-- GAME HEADER -->
+
+<div id="header">
+
+  <h1>
+    🎈 Pop & Prove 🎈
+  </h1>
+
+  <div id="score">
+    🎟 Golden Tickets:
+    <span id="points">
+      0
+    </span>
+    /100
+  </div>
+
+</div>
+
+
+
+<!-- BALLOON AREA -->
+
+<div id="balloonArea">
+
+
+</div>
+
+
+
+<!-- QUESTION BOX -->
+
+<div id="questionBox">
+
+  <h2 id="question">
+  </h2>
+
+  <div id="answers">
+  </div>
+
+</div>
+
+
+
+<!-- WIN SCREEN -->
+
+<div id="winScreen">
+
+  <div id="winCard">
+
+    <h1>
+      🎉 You did it! 🎉
+    </h1>
+
+    <p>
+      You popped every challenge and proved
+      how well you know Nicole! 💛
+    </p>
+
+
+    <div id="heart">
+  ❤️
+</div>
+
+
+    <h2>
+      Grand Prize Unlocked!
+    </h2>
+
+
+    <button id="bonusButton">
+      Open Bonus Prize 🃏
+    </button>
+
+
+  </div>
+
+</div>
+
+
+
+<!-- BONUS SCREEN -->
+
+<div id="bonusScreen">
+
+  <div id="bonusCard">
+
+    <h1 id="pickTitle">🃏 Pick a Card 🃏</h1>
+
+    <div id="cards">
+
+      <button class="card">
+        🃏
+      </button>
+
+      <button class="card">
+        🃏
+      </button>
+
+      <button class="card">
+        🃏
+      </button>
+
+    </div>
+
+
+    <div id="tacoPrize">
+
+      🌮 Taco Bell Night 🌮
+
+      <p>
+      Congratulations! You unlocked a Taco Bell night voucher ✨
+      </p>
+
+      <p>
+      Save it for a future craving together 💛
+      </p>
+
+      <p>
+      Not valid for today 😌
+      </p>
+
+    </div>
+
+
+  </div>
+
+</div>
+
+
+</div>
+
+<style>
+
+* {
+  box-sizing:border-box;
+  font-family:"Trebuchet MS", Arial, sans-serif;
+  user-select:none;
+}
+
+
+body {
+
+  margin:0;
+  overflow:hidden;
+
+  background:
+  linear-gradient(
+    #ffd6e8,
+    #c7f0ff
+  );
+
+}
+
+
+
+#game {
+
+  width:100vw;
+  height:100vh;
+  position:relative;
+
+}
+
+
+
+/* INTRO */
+
+
+#intro {
+
+  position:absolute;
+
+  inset:0;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  background:
+  linear-gradient(
+    #ffc8dd,
+    #cdb4db
+  );
+
+  z-index:20;
+
+}
+
+
+
+#introCard {
+
+  width:450px;
+
+  background:white;
+
+  padding:35px;
+
+  text-align:center;
+
+  border-radius:35px;
+
+  box-shadow:
+  0 15px 40px rgba(0,0,0,.2);
+
+}
+
+
+
+#introCard h1 {
+
+  color:#ff6f91;
+
+  font-size:40px;
+
+}
+
+
+
+#introCard p {
+
+  color:#555;
+
+  line-height:1.5;
+
+}
+
+
+
+button {
+
+  border:none;
+
+  cursor:pointer;
+
+  border-radius:30px;
+
+  padding:15px 25px;
+
+  font-size:18px;
+
+  background:#ffd166;
+
+  transition:.2s;
+
+}
+
+
+button:hover {
+
+  transform:scale(1.05);
+
+}
+
+
+
+/* HEADER */
+
+
+#header {
+
+  text-align:center;
+
+  padding-top:20px;
+
+}
+
+
+
+#header h1 {
+
+  color:#ff6f91;
+
+  font-size:38px;
+
+}
+
+
+
+#score {
+
+  display:inline-block;
+
+  background:white;
+
+  padding:12px 25px;
+
+  border-radius:25px;
+
+  box-shadow:
+  0 5px 20px rgba(0,0,0,.15);
+
+  font-size:20px;
+
+  font-weight:bold;
+
+}
+
+
+
+
+/* BALLOON AREA */
+
+
+#balloonArea {
+
+  width:100%;
+
+  height:55%;
+
+  position:relative;
+
+}
+
+
+
+/* BALLOONS */
+
+
+.balloon {
+
+  position:absolute;
+
+  font-size:80px;
+
+  cursor:pointer;
+
+  animation:
+
+  float 3s infinite ease-in-out;
+
+  transition:.2s;
+
+}
+
+
+
+.balloon:hover {
+
+  transform:scale(1.15);
+
+}
+
+
+
+@keyframes float {
+
+  50% {
+
+    transform:translateY(-20px);
+
+  }
+
+}
+
+
+
+
+
+/* QUESTION BOX */
+
+
+#questionBox {
+
+  display:none;
+
+  position:absolute;
+
+  left:50%;
+
+  bottom:40px;
+
+  transform:translateX(-50%);
+
+  width:500px;
+
+  background:white;
+
+  padding:30px;
+
+  border-radius:30px;
+
+  text-align:center;
+
+  box-shadow:
+
+  0 15px 40px rgba(0,0,0,.25);
+
+}
+
+
+
+#answers button {
+
+  display:block;
+
+  width:80%;
+
+  margin:10px auto;
+
+  background:#a0e7e5;
+
+}
+
+
+
+#answers button:hover {
+
+  background:#ffd166;
+
+}
+
+
+
+
+/* WIN */
+
+
+#winScreen {
+
+  display:none;
+
+  position:absolute;
+
+  inset:0;
+
+  background:
+
+  rgba(255,255,255,.9);
+
+  justify-content:center;
+
+  align-items:center;
+
+}
+
+
+
+#winCard {
+
+  background:white;
+
+  width:500px;
+
+  padding:40px;
+
+  text-align:center;
+
+  border-radius:40px;
+
+  box-shadow:
+
+  0 20px 50px rgba(0,0,0,.25);
+
+}
+
+
+
+#heart {
+
+  font-size:150px;
+
+  animation:
+
+  heartbeat 1s infinite;
+
+}
+
+
+
+@keyframes heartbeat {
+
+  50% {
+
+    transform:scale(1.15);
+
+  }
+
+}
+
+
+
+
+
+/* BONUS */
+
+
+#bonusScreen {
+
+  display:none;
+
+  position:absolute;
+
+  inset:0;
+
+  background:
+
+  rgba(255,255,255,.95);
+
+  justify-content:center;
+
+  align-items:center;
+
+}
+
+
+
+#bonusCard {
+
+  background:white;
+
+  padding:40px;
+
+  border-radius:35px;
+
+  text-align:center;
+
+}
+
+
+
+.card {
+
+  font-size:50px;
+
+  margin:15px;
+
+  background:#ffcad4;
+
+}
+
+
+
+#tacoPrize {
+
+  display:none;
+
+  margin-top:30px;
+
+  font-size:20px;
+
+  color:#9b5de5;
+
+}
+
+.prizeReveal {
+
+  position:absolute;
+
+  inset:0;
+
+  background:rgba(255,255,255,.95);
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  z-index:200;
+
+}
+
+
+.prizeBox {
+
+  background:white;
+
+  width:450px;
+
+  padding:40px;
+
+  border-radius:35px;
+
+  text-align:center;
+
+  font-size:22px;
+
+  box-shadow:
+  0 15px 40px rgba(0,0,0,.25);
+
+  animation:popIn .5s;
+
+}
+
+
+.prizeBox h1 {
+
+  color:#ff6f91;
+
+}
+
+
+
+@keyframes popIn {
+
+  from {
+
+    transform:scale(.5);
+
+    opacity:0;
+
+  }
+
+  to {
+
+    transform:scale(1);
+
+    opacity:1;
+
+  }
+
+}
+
+.pop {
+
+  animation: popAnimation .35s forwards;
+
+}
+
+
+@keyframes popAnimation {
+
+  0% {
+
+    transform:scale(1);
+
+    opacity:1;
+
+  }
+
+
+  50% {
+
+    transform:scale(1.5) rotate(15deg);
+
+    opacity:.8;
+
+  }
+
+
+  100% {
+
+    transform:scale(0);
+
+    opacity:0;
+
+  }
+
+}
+
+
+
+.burst {
+
+  position:absolute;
+
+  font-size:35px;
+
+  animation: burstAnimation .7s forwards;
+
+  pointer-events:none;
+
+}
+
+
+
+@keyframes burstAnimation {
+
+  0% {
+
+    transform:scale(.5);
+
+    opacity:1;
+
+  }
+
+
+  100% {
+
+    transform:scale(2);
+
+    opacity:0;
+
+  }
+
+}
+
+.firework {
+
+  position:absolute;
+
+  font-size:35px;
+
+  animation:fireworkPop 1.5s ease-out forwards;
+
+  pointer-events:none;
+
+}
+
+
+@keyframes fireworkPop {
+
+  0% {
+
+    transform:scale(0);
+
+    opacity:1;
+
+  }
+
+
+  50% {
+
+    transform:scale(2);
+
+    opacity:1;
+
+  }
+
+
+  100% {
+
+    transform:scale(3);
+
+    opacity:0;
+
+  }
+
+}
+  
+</style>
+
+<script>
+
+const questions = [
+
+{
+question:"What is Nicole's zodiac sign?",
+answers:["Aries ♈","Aquarius ♒","Leo ♌","Pisces ♓"],
+correct:1
+},
+
+{
+question:"What is Nicole scared of?",
+answers:["Spiders 🕷️","Heights 🏔️","Thunderstorms ⛈️","The dark 🌙"],
+correct:1
+},
+
+{
+question:"What is Nicole's favorite flower?",
+answers:["Roses 🌹","Sunflowers 🌻","Tulips 🌷","Daisies 🌼"],
+correct:2
+},
+
+{
+question:"What is Nicole's favorite season?",
+answers:["Summer ☀️","Winter ❄️","Spring 🌸","Fall 🍂"],
+correct:3
+},
+
+{
+question:"What animal does Nicole think is the cutest?",
+answers:["Puppies 🐶","Otters 🦦","Cats 🐱","Bunnies 🐰"],
+correct:1
+},
+
+{
+question:"What kind of movies does Nicole like the most?",
+answers:["Comedy 😂","Romance 💕","Horror 👻","Action 💥"],
+correct:2
+},
+
+{
+question:"Something that always makes Nicole happy is...",
+answers:["Shopping 🛍️","Ice cream 🍦","Cleaning 🧹","Working out 🏋️"],
+correct:1
+},
+
+{
+question:"What makes Nicole feel most loved?",
+answers:["Gifts 🎁","Spending quality time together 💛","Surprises 🎉","Compliments 💌"],
+correct:1
+},
+
+{
+question:"What is Nicole's ideal weekend?",
+answers:[
+"Going out all day 🌎",
+"Staying cozy at home 🛋️",
+"Shopping 🛍️",
+"Waking up early ☀️"
+],
+correct:1
+},
+
+{
+question:"What is Nicole's favorite drink?",
+answers:[
+"Tea 🍵",
+"Soda 🥤",
+"Coffee ☕",
+"Lemonade 🍋"
+],
+correct:2
+}
+
+];
+
+
+
+let points = 0;
+
+let currentQuestion = null;
+
+let answered = [];
+
+let balloonArea =
+document.getElementById("balloonArea");
+
+
+
+document
+.getElementById("startButton")
+.onclick=function(){
+
+document
+.getElementById("intro")
+.style.display="none";
+
+
+createBalloons();
+
+};
+
+
+
+
+
+function createBalloons(){
+
+
+balloonArea.innerHTML="";
+
+
+for(let i=0;i<10;i++){
+
+
+let balloon =
+document.createElement("div");
+
+
+balloon.className="balloon";
+
+
+let colors = [
+"🎈",
+"🎈",
+"🎈",
+"🎈",
+"🎈",
+"🎈",
+"🎈",
+"🎈",
+"🎈",
+"🎈"
+];
+
+balloon.innerHTML = colors[i];
+
+
+let positions = [
+
+["10%","10%"],
+["40%","8%"],
+["70%","12%"],
+
+["20%","35%"],
+["50%","30%"],
+["80%","38%"],
+
+["10%","65%"],
+["35%","60%"],
+["65%","65%"],
+["85%","70%"]
+
+];
+
+
+balloon.style.left = positions[i][0];
+
+balloon.style.top = positions[i][1];
+
+
+
+balloon.onclick=function(){
+
+
+if(balloon.classList.contains("popped"))
+return;
+
+
+balloon.classList.add("popped");
+
+
+balloon.classList.add("pop");
+
+
+
+let burst =
+document.createElement("div");
+
+
+burst.className="burst";
+
+burst.innerHTML="✨";
+
+
+burst.style.left=balloon.style.left;
+
+burst.style.top=balloon.style.top;
+
+
+document
+.getElementById("balloonArea")
+.appendChild(burst);
+
+
+
+setTimeout(function(){
+
+balloon.style.display="none";
+
+burst.remove();
+
+},700);
+
+
+
+showQuestion(i);
+
+
+};
+
+
+
+balloonArea.appendChild(balloon);
+
+
+}
+
+
+
+}
+
+
+
+
+function showQuestion(index){
+
+
+currentQuestion =
+questions[index];
+
+
+document
+.getElementById("questionBox")
+.style.display="block";
+
+
+document
+.getElementById("question")
+.innerHTML =
+currentQuestion.question;
+
+
+
+let answerArea =
+document.getElementById("answers");
+
+
+answerArea.innerHTML="";
+
+
+
+currentQuestion.answers.forEach(
+function(answer,i){
+
+
+let button =
+document.createElement("button");
+
+
+button.innerHTML=answer;
+
+
+button.onclick=function(){
+
+
+checkAnswer(i);
+
+
+};
+
+
+answerArea.appendChild(button);
+
+
+});
+
+
+}
+
+
+
+
+
+function checkAnswer(choice){
+
+
+if(choice===currentQuestion.correct){
+
+
+points += 10;
+
+
+document
+.getElementById("points")
+.innerHTML=points;
+
+
+
+showMessage("🎉 Correct! +10 Golden Tickets 🎟️");
+
+
+document
+.getElementById("questionBox")
+.style.display="none";
+
+
+
+if(points===100){
+
+winGame();
+
+}
+
+
+}
+
+else{
+
+
+showMessage("Almost! Try again 😊");
+
+
+}
+
+
+
+}
+
+
+
+
+
+function winGame(){
+
+
+showMessage("🎉 You did it! You earned 100 Golden Tickets! 🎟️");
+
+
+setTimeout(function(){
+
+
+document
+.getElementById("winScreen")
+.style.display="flex";
+
+
+fireworks();
+
+
+},2000);
+
+
+}
+
+
+
+
+
+document
+.getElementById("bonusButton")
+.onclick=function(){
+
+
+document
+.getElementById("winScreen")
+.style.display="none";
+
+
+document
+.getElementById("bonusScreen")
+.style.display="flex";
+
+
+};
+
+
+
+let cards =
+document.querySelectorAll(".card");
+
+
+let prizes = [
+
+{
+text:`
+🍦 Surprise!
+
+You unlocked... imaginary ice cream! 🍦
+
+Unfortunately, Nicole already ate it 😭
+
+Try another card!
+`,
+win:false
+},
+
+
+{
+text:`
+🎟️ Oops!
+
+This card only gives you...
+0 Golden Tickets 😂
+
+Good thing you already won!
+
+Try another card!
+`,
+win:false
+},
+
+
+{
+text:`
+🌮 Taco Bell Night 🌮
+
+Congratulations! You unlocked a Taco Bell night voucher ✨
+
+Save it for a future craving together 💛
+
+Not valid for today 😌
+`,
+win:true
+}
+
+];
+
+
+// Shuffle the prizes
+
+prizes.sort(() => Math.random() - 0.5);
+
+
+
+cards.forEach(function(card,index){
+
+
+card.onclick=function(){
+
+
+showPrize(prizes[index].text);
+
+
+
+if(prizes[index].win){
+
+
+document
+.getElementById("cards")
+.style.display="none";
+
+document
+.getElementById("pickTitle")
+.style.display="none";
+  
+document
+.getElementById("tacoPrize")
+.innerHTML = `
+
+<h1>
+🎉 You reached the end! 🎉
+</h1>
+
+<p>
+Good job! You proved how well you know Nicole 💛
+</p>
+
+<p>
+Thank you for playing Pop & Prove 🎈
+</p>
+
+`;
+
+
+document
+.getElementById("tacoPrize")
+.style.display="block";
+
+
+}
+
+
+};
+
+
+});
+
+function showMessage(text){
+
+let message = document.createElement("div");
+
+message.innerHTML = text;
+
+message.style.position="absolute";
+message.style.top="50%";
+message.style.left="50%";
+message.style.transform="translate(-50%,-50%)";
+
+message.style.background="white";
+message.style.padding="25px 40px";
+message.style.borderRadius="30px";
+message.style.fontSize="25px";
+message.style.fontWeight="bold";
+message.style.zIndex="100";
+
+message.style.boxShadow="0 10px 30px rgba(0,0,0,.2)";
+
+document.body.appendChild(message);
+
+
+setTimeout(function(){
+
+message.remove();
+
+},1500);
+
+
+}
+
+function showPrize(text){
+
+
+let reveal =
+document.createElement("div");
+
+reveal.className="prizeReveal";
+
+
+reveal.innerHTML = `
+
+<div class="prizeBox">
+
+<h1>
+🎉 Surprise! 🎉
+</h1>
+
+<p>
+${text}
+</p>
+
+
+<button onclick="this.parentElement.parentElement.remove()">
+Close
+</button>
+
+
+</div>
+
+`;
+
+
+document.body.appendChild(reveal);
+
+
+}
+
+function fireworks(){
+
+
+let emojis = ["🎆","✨","🎇"];
+
+
+for(let i=0;i<15;i++){
+
+
+let fire =
+document.createElement("div");
+
+
+fire.className="firework";
+
+
+fire.innerHTML =
+emojis[Math.floor(Math.random()*emojis.length)];
+
+
+fire.style.left =
+Math.random()*90+"%";
+
+
+fire.style.top =
+Math.random()*70+"%";
+
+
+document
+.getElementById("winScreen")
+.appendChild(fire);
+
+
+
+setTimeout(function(){
+
+fire.remove();
+
+},1500);
+
+
+}
+
+
+}
+  
+</script>
+
+</body>
+</html>
